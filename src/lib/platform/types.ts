@@ -14,7 +14,10 @@ export interface PromoCode {
   applies_to: PromoAppliesTo;
   /** Null = every plan. */
   plan_ids: string[] | null;
+  /** Total uses across all workspaces; null = unlimited. */
   max_redemptions: number | null;
+  /** Uses allowed per workspace (068), 1 or more. */
+  max_per_account: number;
   redemption_count: number;
   expires_at: string | null;
   is_active: boolean;

@@ -2688,7 +2688,7 @@
     "navPromos": "Promo codes",
     "promos": {
       "title": "Promo codes",
-      "description": "Discount codes clients enter when they pay. A code takes a percentage off one payment, and each workspace can use a code only once.",
+      "description": "Discount codes clients enter when they pay. A code takes a percentage off one payment; you set how many times each workspace may use it and the total limit.",
       "newPromo": "New code",
       "loadFailed": "Could not load promo codes",
       "saveFailed": "Could not save the code",
@@ -2718,14 +2718,14 @@
       "edit": "Edit code",
       "newTitle": "New promo code",
       "editTitle": "Edit promo code",
-      "formDesc": "The code and discount are fixed once created. The discount applies to one payment.",
-      "editDesc": "You can change who can use it, the plans, limit, expiry and note. To change the discount, create a new code.",
+      "formDesc": "The code and discount are fixed once created. Each use takes the discount off one payment.",
+      "editDesc": "You can change who can use it, the plans, the limits, expiry and note. To change the discount, create a new code.",
       "code": "Code",
       "codeHint": "3–32 letters, numbers, - or _. Clients type it in any case.",
       "percent": "Discount",
       "plansLabel": "Plans",
       "plansHint": "Pick plans to limit the code to them; pick none for all plans.",
-      "maxRedemptions": "Use limit",
+      "maxRedemptions": "Total uses",
       "unlimited": "Unlimited",
       "expiresOn": "Expires on",
       "note": "Note (only you see it)",
@@ -2738,7 +2738,10 @@
         "renewal": "Renewals only",
         "both": "Sign-ups and renewals"
       },
-      "appliesToHint": "New sign-ups: the first plan a workspace buys. Renewals: paying for a next cycle."
+      "appliesToHint": "New sign-ups: the first plan a workspace buys. Renewals: paying for a next cycle.",
+      "maxPerAccount": "Uses per workspace",
+      "perWorkspace": "{count, plural, one {# per workspace} other {# per workspace}}",
+      "limitsHint": "Uses per workspace: how many payments one client can use it on (1 = once). Total uses: across all clients; leave empty for unlimited."
     }
   },
   "Billing": {
@@ -3457,7 +3460,7 @@
       "promoExpired": "That code has expired",
       "promoUsedUp": "That code has been fully used",
       "promoNotForPlan": "That code doesn't apply to this plan",
-      "promoAlreadyUsed": "This workspace has already used that code",
+      "promoAlreadyUsed": "This workspace has used that code the maximum number of times",
       "periodNotOffered": "This plan isn't sold for that period",
       "renewNotOpen": "You can pay for the next cycle only in the last days of the current one",
       "promoNewOnly": "That code is only for new sign-ups",
@@ -3469,7 +3472,9 @@
       "paymentsOff": "Online payment is not set up yet. Contact your service provider.",
       "paymentFailed": "The payment did not go through",
       "paymentNotFound": "Payment not found",
-      "noActivePlan": "There is no active plan to change"
+      "noActivePlan": "There is no active plan to change",
+      "invalidMaxPerAccount": "Uses per workspace must be a whole number from 1 to 100",
+      "perAccountOverTotal": "Uses per workspace cannot be more than the total uses"
     }
   },
   "ErrorPages": {

@@ -210,6 +210,7 @@ export interface PromoInput {
   applies_to?: PromoAppliesTo;
   plan_ids?: string[] | null;
   max_redemptions?: number | null;
+  max_per_account?: number;
   expires_at?: string | null;
   is_active?: boolean;
 }
@@ -262,6 +263,18 @@ export function parsePromoInput(body: unknown, partial: boolean): Parsed<PromoIn
       return fail('invalidMaxRedemptions');
     }
     out.max_redemptions = b.max_redemptions as number | null;
+  }
+  if (b.max_per_account !== undefined || !partial) {
+    const per = b.max_per_account ?? 1;
+    if (!isInt(per, 1, 100)) return fail('invalidMaxPerAccount');
+    out.max_per_account = per;
+  }
+  if (
+    typeof out.max_per_account === 'number' &&
+    typeof out.max_redemptions === 'number' &&
+    out.max_per_account > out.max_redemptions
+  ) {
+    return fail('perAccountOverTotal');
   }
   if (b.expires_at !== undefined) {
     if (b.expires_at === null || b.expires_at === '') {

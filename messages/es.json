@@ -2688,7 +2688,7 @@
     "navPromos": "Códigos promocionales",
     "promos": {
       "title": "Códigos promocionales",
-      "description": "Códigos de descuento que los clientes introducen al pagar. Un código descuenta un porcentaje de un pago, y cada espacio de trabajo puede usarlo una sola vez.",
+      "description": "Códigos de descuento que los clientes introducen al pagar. Un código descuenta un porcentaje de un pago; tú decides cuántas veces puede usarlo cada workspace y el límite total.",
       "newPromo": "Nuevo código",
       "loadFailed": "No se pudieron cargar los códigos",
       "saveFailed": "No se pudo guardar el código",
@@ -2718,14 +2718,14 @@
       "edit": "Editar código",
       "newTitle": "Nuevo código promocional",
       "editTitle": "Editar código promocional",
-      "formDesc": "El código y el descuento quedan fijos una vez creados. El descuento se aplica a un pago.",
-      "editDesc": "Puedes cambiar quién puede usarlo, los planes, el límite, el vencimiento y la nota. Para cambiar el descuento, crea un código nuevo.",
+      "formDesc": "El código y el descuento no cambian una vez creados. Cada uso aplica el descuento a un pago.",
+      "editDesc": "Puedes cambiar quién puede usarlo, los planes, los límites, la caducidad y la nota. Para cambiar el descuento, crea un código nuevo.",
       "code": "Código",
       "codeHint": "De 3 a 32 letras, números, - o _. Los clientes pueden escribirlo en mayúsculas o minúsculas.",
       "percent": "Descuento",
       "plansLabel": "Planes",
       "plansHint": "Elige planes para limitar el código a ellos; ninguno = todos los planes.",
-      "maxRedemptions": "Límite de usos",
+      "maxRedemptions": "Usos en total",
       "unlimited": "Ilimitado",
       "expiresOn": "Vence el",
       "note": "Nota (solo la ves tú)",
@@ -2738,7 +2738,10 @@
         "renewal": "Solo renovaciones",
         "both": "Registros y renovaciones"
       },
-      "appliesToHint": "Nuevos registros: el primer plan que compra un espacio de trabajo. Renovaciones: el pago del siguiente ciclo."
+      "appliesToHint": "Nuevos registros: el primer plan que compra un espacio de trabajo. Renovaciones: el pago del siguiente ciclo.",
+      "maxPerAccount": "Usos por workspace",
+      "perWorkspace": "{count, plural, one {# por workspace} other {# por workspace}}",
+      "limitsHint": "Usos por workspace: en cuántos pagos puede usarlo un cliente (1 = una vez). Usos en total: sumando todos los clientes; déjalo vacío para ilimitado."
     }
   },
   "Billing": {
@@ -3457,7 +3460,7 @@
       "promoExpired": "Ese código ha vencido",
       "promoUsedUp": "Ese código ya se ha agotado",
       "promoNotForPlan": "Ese código no se aplica a este plan",
-      "promoAlreadyUsed": "Este espacio de trabajo ya usó ese código",
+      "promoAlreadyUsed": "Este workspace ya ha usado ese código el número máximo de veces",
       "periodNotOffered": "Este plan no se vende para ese periodo",
       "renewNotOpen": "Solo puedes pagar el siguiente ciclo en los últimos días del actual",
       "promoNewOnly": "Ese código es solo para nuevos registros",
@@ -3469,7 +3472,9 @@
       "paymentsOff": "El pago en línea aún no está configurado. Contacta con tu proveedor.",
       "paymentFailed": "El pago no se completó",
       "paymentNotFound": "Pago no encontrado",
-      "noActivePlan": "No hay un plan activo que cambiar"
+      "noActivePlan": "No hay un plan activo que cambiar",
+      "invalidMaxPerAccount": "Los usos por workspace deben ser un número entero de 1 a 100",
+      "perAccountOverTotal": "Los usos por workspace no pueden superar los usos en total"
     }
   },
   "ErrorPages": {

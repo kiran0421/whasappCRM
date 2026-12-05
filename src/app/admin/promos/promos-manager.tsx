@@ -35,6 +35,7 @@ interface Draft {
   /** Empty = every plan. */
   plan_ids: string[];
   max_redemptions: string;
+  max_per_account: string;
   /** yyyy-mm-dd, or '' for no expiry. */
   expires_on: string;
   is_active: boolean;
@@ -50,6 +51,7 @@ const emptyDraft = (): Draft => ({
   applies_to: 'both',
   plan_ids: [],
   max_redemptions: '',
+  max_per_account: '1',
   expires_on: '',
   is_active: true,
 });
@@ -62,6 +64,7 @@ const toDraft = (p: PromoCode): Draft => ({
   applies_to: p.applies_to,
   plan_ids: p.plan_ids ?? [],
   max_redemptions: p.max_redemptions ? String(p.max_redemptions) : '',
+  max_per_account: String(p.max_per_account ?? 1),
   expires_on: p.expires_at ? p.expires_at.slice(0, 10) : '',
   is_active: p.is_active,
 });
@@ -113,6 +116,7 @@ export function PromosManager() {
         description: draft.description,
         plan_ids: draft.plan_ids.length ? draft.plan_ids : null,
         max_redemptions: draft.max_redemptions.trim() ? Number(draft.max_redemptions) : null,
+        max_per_account: Number(draft.max_per_account) || 1,
         // End of the chosen day, local time.
         expires_at: draft.expires_on ? new Date(`${draft.expires_on}T23:59:59`).toISOString() : null,
         is_active: draft.is_active,
@@ -254,6 +258,9 @@ export function PromosManager() {
                       {p.max_redemptions
                         ? t('usedOf', { used: p.redemption_count, max: p.max_redemptions })
                         : p.redemption_count}
+                      <p className="text-xs text-muted-foreground">
+                        {t('perWorkspace', { count: p.max_per_account ?? 1 })}
+                      </p>
                     </td>
                     <td className="px-4 py-3 text-muted-foreground">
                       {p.expires_at
@@ -383,6 +390,17 @@ export function PromosManager() {
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-1.5">
+                  <Label htmlFor="promo-per-account">{t('maxPerAccount')}</Label>
+                  <Input
+                    id="promo-per-account"
+                    inputMode="numeric"
+                    value={draft.max_per_account}
+                    onChange={(e) =>
+                      setDraft({ ...draft, max_per_account: e.target.value.replace(/\D/g, '').slice(0, 3) })
+                    }
+                  />
+                </div>
+                <div className="space-y-1.5">
                   <Label htmlFor="promo-max">{t('maxRedemptions')}</Label>
                   <Input
                     id="promo-max"
@@ -394,6 +412,7 @@ export function PromosManager() {
                     }
                   />
                 </div>
+                <p className="text-xs text-muted-foreground sm:col-span-2">{t('limitsHint')}</p>
                 <div className="space-y-1.5">
                   <Label htmlFor="promo-expires">{t('expiresOn')}</Label>
                   <Input

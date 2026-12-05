@@ -141,7 +141,7 @@ describe('promo codes', () => {
   it('validates a new code: one payment, for sign-ups, renewals or both', () => {
     expect(parsePromoInput({ code: 'free100', percent_off: 100, applies_to: 'new' }, false)).toEqual({
       ok: true,
-      value: { code: 'FREE100', percent_off: 100, applies_to: 'new' },
+      value: { code: 'FREE100', percent_off: 100, applies_to: 'new', max_per_account: 1 },
     });
     expect(parsePromoInput({ code: 'DIWALI50', percent_off: 50 }, false)).toMatchObject({
       ok: true,
@@ -154,6 +154,17 @@ describe('promo codes', () => {
       ok: false,
       error: 'invalidAppliesTo',
     });
+  });
+
+  it('takes a per-workspace limit next to the total limit', () => {
+    expect(parsePromoInput({ code: 'RENEW3', percent_off: 10, max_per_account: 3, max_redemptions: 300 }, false)).toMatchObject({
+      ok: true,
+      value: { max_per_account: 3, max_redemptions: 300 },
+    });
+    expect(parsePromoInput({ code: 'X10', percent_off: 10, max_per_account: 0 }, false)).toEqual({ ok: false, error: 'invalidMaxPerAccount' });
+    expect(parsePromoInput({ max_per_account: 101 }, true)).toEqual({ ok: false, error: 'invalidMaxPerAccount' });
+    expect(parsePromoInput({ max_per_account: 5, max_redemptions: 3 }, true)).toEqual({ ok: false, error: 'perAccountOverTotal' });
+    expect(parsePromoInput({ max_per_account: 2 }, true)).toEqual({ ok: true, value: { max_per_account: 2 } });
   });
 
   it('allows editing who may use it and the limits, never the discount', () => {
